@@ -91,15 +91,13 @@ const canonical =
 		/>
 		<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
-		{
-			import.meta.env.PUBLIC_ENABLE_ADSENSE === "true" && (
-				<script
-					async
-					src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${import.meta.env.PUBLIC_ADSENSE_CLIENT || "ca-pub-XXXXXXXXXXXXXXXX"}`}
-					crossorigin="anonymous"
-				/>
-			)
-		}
+		<!-- Google AdSense -->
+		<script
+			async
+			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2656104751499518"
+			crossorigin="anonymous"
+			is:inline></script>
+
 
 		<!-- Google tag (gtag.js) -->
 		<script
