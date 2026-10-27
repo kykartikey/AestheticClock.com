@@ -6,7 +6,9 @@ interface Props {
 const { id, class: className = "" } = Astro.props;
 ---
 <footer id={id} class={`w-full max-w-4xl mx-auto px-6 py-8 border-t border-hairline text-center text-xs text-mute z-10 relative ${className}`}>
-  <div class="flex justify-center space-x-6 mb-4">
+  <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4">
+    <a href="/" data-astro-prefetch class="hover:text-ink transition-colors">Clock</a>
+    <a href="/pomodoro/" data-astro-prefetch class="hover:text-ink transition-colors">Pomodoro Timer</a>
     <a href="/about/" data-astro-prefetch class="hover:text-ink transition-colors">About Us</a>
     <a href="/contact/" data-astro-prefetch class="hover:text-ink transition-colors">Contact Us</a>
 

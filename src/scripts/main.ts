@@ -100,6 +100,33 @@ window.addEventListener('popstate', () => {
   updateModeUI(isClockMode, false);
 });
 
+// Intercept internal navigation to / and /pomodoro/ on app views to prevent page reload and keep YouTube music playing
+document.addEventListener('click', (e) => {
+  const target = (e.target as HTMLElement).closest('a');
+  if (!target) return;
+  const href = target.getAttribute('href');
+  if (href === '/pomodoro/' || href === '/pomodoro') {
+    if (window.location.pathname === '/' || window.location.pathname.startsWith('/pomodoro')) {
+      e.preventDefault();
+      if (isClockMode) {
+        isClockMode = false;
+        updateModeUI(false, true);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  } else if (href === '/') {
+    if (window.location.pathname === '/' || window.location.pathname.startsWith('/pomodoro')) {
+      e.preventDefault();
+      if (!isClockMode) {
+        isClockMode = true;
+        updateModeUI(true, true);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+});
+
+
 // 3. YouTube Ambient Sound Logic
 let player: any;
 let isMusicPlaying = false;
