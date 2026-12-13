@@ -36,16 +36,52 @@ const iconTimer = document.querySelector('.icon-timer');
 const viewClock = document.getElementById('view-clock');
 const viewPomo = document.getElementById('view-pomo');
 
-const seoClock = document.getElementById('seo-content-clock');
-const seoPomo = document.getElementById('seo-content-pomo');
+const seoArticle = document.getElementById('seo-article');
+const articleCache: { clock?: string; pomodoro?: string } = {};
+if (seoArticle) {
+  if (isPomoPath) {
+    articleCache.pomodoro = seoArticle.innerHTML;
+  } else {
+    articleCache.clock = seoArticle.innerHTML;
+  }
+}
+
+async function syncModeArticle(toClock: boolean) {
+  if (!seoArticle) return;
+  const key = toClock ? 'clock' : 'pomodoro';
+  document.title = toClock
+    ? 'Zen Aesthetic Clock — Minimalist Online Aesthetic Clock & Focus Timer'
+    : 'Pomodoro Timer Online: Minimalist Aesthetic Focus Clock | Zen Clock';
+
+  if (articleCache[key]) {
+    seoArticle.innerHTML = articleCache[key]!;
+    return;
+  }
+
+  try {
+    const res = await fetch(toClock ? '/' : '/pomodoro/');
+    if (!res.ok) return;
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const fetchedArticle = doc.getElementById('seo-article');
+    if (fetchedArticle) {
+      articleCache[key] = fetchedArticle.innerHTML;
+      // Only apply if user is still in the target mode
+      if (isClockMode === toClock) {
+        seoArticle.innerHTML = articleCache[key]!;
+      }
+    }
+  } catch {
+    // Safe fallback if offline or fetch fails
+  }
+}
 
 function updateModeUI(toClock: boolean, updateHistory: boolean = true) {
   if (toClock) {
     iconClock?.classList.remove('hidden');
     iconTimer?.classList.add('hidden');
 
-    seoClock?.classList.remove('hidden');
-    seoPomo?.classList.add('hidden');
+    syncModeArticle(true);
 
     // Fade out Pomodoro timer
     viewPomo?.classList.add('opacity-0', 'pointer-events-none');
@@ -66,8 +102,7 @@ function updateModeUI(toClock: boolean, updateHistory: boolean = true) {
     iconClock?.classList.add('hidden');
     iconTimer?.classList.remove('hidden');
 
-    seoClock?.classList.add('hidden');
-    seoPomo?.classList.remove('hidden');
+    syncModeArticle(false);
 
     // Fade out Clock widget
     viewClock?.classList.add('opacity-0', 'pointer-events-none');

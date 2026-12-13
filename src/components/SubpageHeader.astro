@@ -1,11 +1,11 @@
 ---
 interface Props {
-  activePage?: "about" | "contact" | "privacy" | "terms" | "";
+  activePage?: "guides" | "about" | "contact" | "privacy" | "terms" | "";
 }
 const { activePage = "" } = Astro.props;
 ---
 <!-- Header Navigation -->
-<header class="w-full max-w-4xl mx-auto px-6 py-6 flex items-center justify-between z-10 relative">
+<header class="w-full max-w-4xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-3 z-10 relative">
   <a
     href="/"
     class="flex items-center space-x-2 text-ink font-semibold tracking-tight text-sm hover:opacity-80 transition-opacity"
@@ -25,12 +25,18 @@ const { activePage = "" } = Astro.props;
     >
     <span>Zen Aesthetic Clock</span>
   </a>
-  <nav class="flex items-center space-x-4">
+  <nav class="flex flex-wrap items-center gap-x-4 gap-y-1">
     <a
       href="/pomodoro/"
       data-astro-prefetch
       class="text-sm transition-colors text-body hover:text-ink font-semibold"
       >Pomodoro</a
+    >
+    <a
+      href="/guides/"
+      data-astro-prefetch
+      class={`text-sm transition-colors ${activePage === "guides" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
+      >Guides</a
     >
     <a
       href="/about/"
