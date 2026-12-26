@@ -1,0 +1,342 @@
+---
+
+---
+
+<div
+  id="stopwatch-container"
+  class="flex flex-col items-center justify-center space-y-4 w-full px-4"
+>
+  <!-- Mode Label -->
+  <div
+    class="text-[10px] font-mono uppercase tracking-[0.2em] text-mute select-none transition-all duration-1000 group-data-[zen=true]/zen:opacity-0 group-data-[zen=true]/zen:-translate-y-2"
+  >
+    Stopwatch &bull; Flowtime Tracker
+  </div>
+
+  <!-- Elapsed Display -->
+  <div
+    id="sw-display"
+    class="font-sans font-semibold tracking-[-2px] md:tracking-[-4px] text-[56px] sm:text-[96px] md:text-[136px] leading-none text-ink drop-shadow-sm tabular-nums select-none flex items-baseline"
+  >
+    <span id="sw-main">00:00</span><span
+      id="sw-ms"
+      class="text-[0.42em] font-medium tracking-normal text-mute ml-1">.00</span
+    >
+  </div>
+
+  <!-- Controls -->
+  <div
+    class="flex items-center space-x-5 transition-all duration-1000 group-data-[zen=true]/zen:opacity-0 group-data-[zen=true]/zen:pointer-events-none group-data-[zen=true]/zen:translate-y-4"
+  >
+    <button
+      type="button"
+      id="sw-toggle"
+      class="btn-icon w-12 h-12 shadow-sm"
+      aria-label="Start Stopwatch"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="sw-play"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg
+      >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="sw-pause hidden"
+        ><rect x="6" y="4" width="4" height="16"></rect><rect
+          x="14"
+          y="4"
+          width="4"
+          height="16"></rect></svg
+      >
+    </button>
+
+    <button
+      type="button"
+      id="sw-lap"
+      class="btn-icon w-12 h-12 shadow-sm text-mute hover:text-ink opacity-40 cursor-not-allowed"
+      aria-label="Record Lap Split"
+      disabled
+      title="Record Lap (L)"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"
+        ></path><line x1="4" x2="4" y1="22" y2="15"></line></svg
+      >
+    </button>
+
+    <button
+      type="button"
+      id="sw-reset"
+      class="btn-icon w-12 h-12 shadow-sm text-mute hover:text-ink"
+      aria-label="Reset Stopwatch"
+      title="Reset (R)"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+        ></path><path d="M3 3v5h5"></path></svg
+      >
+    </button>
+  </div>
+
+  <!-- Keyboard Shortcut Hint (Laptop) -->
+  <p
+    class="hidden sm:block text-[10px] font-mono text-mute/80 tracking-wide select-none transition-all duration-1000 group-data-[zen=true]/zen:opacity-0"
+  >
+    <kbd class="px-1.5 py-0.5 rounded border border-hairline bg-canvas/60 text-ink">Space</kbd> Start/Pause
+    <span class="mx-1.5">&bull;</span>
+    <kbd class="px-1.5 py-0.5 rounded border border-hairline bg-canvas/60 text-ink">L</kbd> Lap
+    <span class="mx-1.5">&bull;</span>
+    <kbd class="px-1.5 py-0.5 rounded border border-hairline bg-canvas/60 text-ink">R</kbd> Reset
+  </p>
+
+  <!-- Lap Splits Table -->
+  <div
+    id="sw-laps-wrapper"
+    class="hidden w-full max-w-sm bg-canvas-soft/75 backdrop-blur-md border border-hairline rounded-lg shadow-sm overflow-hidden transition-all duration-500 group-data-[zen=true]/zen:opacity-0 group-data-[zen=true]/zen:pointer-events-none"
+  >
+    <div
+      class="grid grid-cols-3 text-[10px] font-mono uppercase tracking-wider text-mute px-4 py-2 border-b border-hairline"
+    >
+      <span>Lap</span>
+      <span class="text-center">Split</span>
+      <span class="text-right">Total</span>
+    </div>
+    <ul
+      id="sw-laps-list"
+      class="max-h-36 overflow-y-auto divide-y divide-hairline/70 text-xs tabular-nums"
+    >
+    </ul>
+  </div>
+</div>
+
+<script>
+  const swMain = document.getElementById("sw-main");
+  const swMs = document.getElementById("sw-ms");
+  const swToggle = document.getElementById("sw-toggle");
+  const swLapBtn = document.getElementById("sw-lap") as HTMLButtonElement;
+  const swReset = document.getElementById("sw-reset");
+  const swPlayIcon = document.querySelector(".sw-play");
+  const swPauseIcon = document.querySelector(".sw-pause");
+  const swLapsWrapper = document.getElementById("sw-laps-wrapper");
+  const swLapsList = document.getElementById("sw-laps-list");
+  const viewStopwatch = document.getElementById("view-stopwatch");
+
+  let swStartTs: number | null = null;
+  let elapsedBeforePause = 0;
+  let swRafId: number | null = null;
+  let isSwRunning = false;
+
+  interface LapEntry {
+    lapNumber: number;
+    splitMs: number;
+    totalMs: number;
+  }
+  let laps: LapEntry[] = [];
+
+  function getElapsedMs(): number {
+    if (isSwRunning && swStartTs !== null) {
+      return elapsedBeforePause + (performance.now() - swStartTs);
+    }
+    return elapsedBeforePause;
+  }
+
+  function formatParts(ms: number): { main: string; centi: string } {
+    const totalCentis = Math.floor(ms / 10);
+    const centis = totalCentis % 100;
+    const totalSeconds = Math.floor(totalCentis / 100);
+    const secs = totalSeconds % 60;
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const hrs = Math.floor(totalSeconds / 3600);
+
+    const main =
+      hrs > 0
+        ? `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
+        : `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    return { main, centi: `.${String(centis).padStart(2, "0")}` };
+  }
+
+  function formatCompact(ms: number): string {
+    const p = formatParts(ms);
+    return `${p.main}${p.centi}`;
+  }
+
+  function updateDisplay() {
+    const p = formatParts(getElapsedMs());
+    if (swMain) swMain.textContent = p.main;
+    if (swMs) swMs.textContent = p.centi;
+  }
+
+  function tick() {
+    updateDisplay();
+    if (isSwRunning) {
+      swRafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function renderLaps() {
+    if (!swLapsWrapper || !swLapsList) return;
+    if (laps.length === 0) {
+      swLapsWrapper.classList.add("hidden");
+      swLapsList.innerHTML = "";
+      return;
+    }
+
+    swLapsWrapper.classList.remove("hidden");
+
+    let minSplit = Infinity;
+    let maxSplit = -1;
+    if (laps.length >= 2) {
+      laps.forEach((l) => {
+        if (l.splitMs < minSplit) minSplit = l.splitMs;
+        if (l.splitMs > maxSplit) maxSplit = l.splitMs;
+      });
+    }
+
+    swLapsList.innerHTML = [...laps]
+      .reverse()
+      .map((l) => {
+        let colorClass = "text-body";
+        if (laps.length >= 2 && l.splitMs === minSplit) {
+          colorClass = "text-link font-semibold";
+        } else if (laps.length >= 2 && l.splitMs === maxSplit) {
+          colorClass = "text-mute";
+        }
+        return `<li class="grid grid-cols-3 px-4 py-2 ${colorClass}">
+          <span class="font-mono text-mute">#${l.lapNumber}</span>
+          <span class="text-center">${formatCompact(l.splitMs)}</span>
+          <span class="text-right text-ink">${formatCompact(l.totalMs)}</span>
+        </li>`;
+      })
+      .join("");
+  }
+
+  function setLapEnabled(enabled: boolean) {
+    if (!swLapBtn) return;
+    swLapBtn.disabled = !enabled;
+    if (enabled) {
+      swLapBtn.classList.remove("opacity-40", "cursor-not-allowed");
+    } else {
+      swLapBtn.classList.add("opacity-40", "cursor-not-allowed");
+    }
+  }
+
+  function startStopwatch() {
+    if (isSwRunning) return;
+    isSwRunning = true;
+    swStartTs = performance.now();
+    swPlayIcon?.classList.add("hidden");
+    swPauseIcon?.classList.remove("hidden");
+    swToggle?.setAttribute("aria-label", "Pause Stopwatch");
+    setLapEnabled(true);
+    swRafId = requestAnimationFrame(tick);
+  }
+
+  function pauseStopwatch() {
+    if (!isSwRunning) return;
+    elapsedBeforePause = getElapsedMs();
+    swStartTs = null;
+    isSwRunning = false;
+    if (swRafId !== null) {
+      cancelAnimationFrame(swRafId);
+      swRafId = null;
+    }
+    swPlayIcon?.classList.remove("hidden");
+    swPauseIcon?.classList.add("hidden");
+    swToggle?.setAttribute("aria-label", "Start Stopwatch");
+    updateDisplay();
+  }
+
+  function recordLap() {
+    const totalMs = getElapsedMs();
+    if (totalMs <= 0) return;
+    const prevTotal = laps.length > 0 ? laps[laps.length - 1].totalMs : 0;
+    laps.push({
+      lapNumber: laps.length + 1,
+      splitMs: Math.max(0, totalMs - prevTotal),
+      totalMs,
+    });
+    renderLaps();
+  }
+
+  function resetStopwatch() {
+    pauseStopwatch();
+    elapsedBeforePause = 0;
+    laps = [];
+    setLapEnabled(false);
+    updateDisplay();
+    renderLaps();
+  }
+
+  swToggle?.addEventListener("click", () => {
+    if (isSwRunning) pauseStopwatch();
+    else startStopwatch();
+  });
+  swLapBtn?.addEventListener("click", recordLap);
+  swReset?.addEventListener("click", resetStopwatch);
+
+  // Laptop keyboard shortcuts (only when stopwatch view is active)
+  document.addEventListener("keydown", (e) => {
+    if (!viewStopwatch || viewStopwatch.classList.contains("hidden")) return;
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") {
+      return;
+    }
+    if (e.code === "Space") {
+      e.preventDefault();
+      if (isSwRunning) pauseStopwatch();
+      else startStopwatch();
+    } else if (e.key === "l" || e.key === "L") {
+      if (getElapsedMs() > 0) recordLap();
+    } else if (e.key === "r" || e.key === "R") {
+      resetStopwatch();
+    }
+  });
+
+  updateDisplay();
+</script>
+
+<style>
+  @media (max-height: 500px) and (orientation: landscape) {
+    #sw-display {
+      font-size: clamp(72px, 23vh, 126px) !important;
+      letter-spacing: -0.04em !important;
+      line-height: 1 !important;
+    }
+    #sw-laps-wrapper {
+      display: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,219 @@
+---
+import AppShell from "../components/AppShell.astro";
+import ToolCrossLinks from "../components/ToolCrossLinks.astro";
+---
+
+<AppShell
+  activeTool="stopwatch"
+  title="Online Stopwatch with Laps — Minimalist Study & Flowtime Timer | Zen Clock"
+  description="A free, aesthetic online stopwatch with centisecond precision, lap split tracking, keyboard shortcuts (Space, L, R), Zen Mode, and seamless background focus music via YouTube."
+  keywords="online stopwatch, stopwatch with laps, aesthetic stopwatch, study stopwatch, flowtime timer, minimalist stopwatch, stopwatch keyboard shortcuts, lap split timer, browser stopwatch, fullscreen stopwatch"
+  canonicalUrl="https://aestheticclock.com/stopwatch/"
+>
+  <div
+    id="seo-content-stopwatch"
+    class="prose prose-sm dark:prose-invert max-w-none space-y-6"
+  >
+    <h1 class="text-2xl font-bold text-ink tracking-tight">
+      Online Stopwatch with Lap Splits &amp; Flowtime Tracking
+    </h1>
+    <p class="text-sm leading-relaxed">
+      Not every deep work session fits inside a fixed countdown. Our minimalist
+      online stopwatch lets you measure elapsed time cleanly—whether you are
+      practicing the Flowtime technique, timing problem sets, tracking reading
+      speed, or splitting rehearsal segments—with centisecond accuracy, fastest
+      and slowest lap highlights, and fast laptop keyboard shortcuts.
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Ideal for the Flowtime Technique &amp; Open-Ended Deep Work
+    </h2>
+    <p class="text-sm leading-relaxed">
+      If a 25-minute Pomodoro chime breaks your momentum right as you enter flow,
+      count upward instead. Start the stopwatch when you sit down, record a lap
+      whenever you move to a new task or chapter, and pause when your attention
+      naturally dips. You get accurate data on your true endurance without an
+      arbitrary alarm interrupting creative work.
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Fast Keyboard Shortcuts Built for Laptops
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Keep your hands on the keyboard while working or timing live drills:
+    </p>
+    <ul class="list-disc list-inside space-y-1.5 text-sm">
+      <li><strong>Space:</strong> Start or pause the stopwatch</li>
+      <li><strong>L:</strong> Record a new lap split while running or paused</li>
+      <li><strong>R:</strong> Reset elapsed time and clear recorded laps</li>
+    </ul>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Precision Timing With High-Resolution Clocks
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Built on the browser&rsquo;s monotonic <code>performance.now()</code> clock
+      and rendered with crisp tabular numerals, the digits never jitter sideways
+      as centiseconds fly by, and timing remains exact even if your laptop puts
+      the tab into the background.
+    </p>
+
+    <section id="faq" class="mt-12 border-t border-hairline pt-8">
+      <h2 class="text-xl font-bold text-ink mb-6">
+        Frequently Asked Questions (FAQ)
+      </h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            What is a Flowtime timer and how does this stopwatch work for it?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            Flowtime is an open-ended alternative to Pomodoro where you count
+            upward until your focus naturally fades, then take a proportional
+            break. Read our{" "}
+            <a
+              href="/guides/pomodoro-vs-flowtime-vs-52-17/"
+              data-astro-prefetch
+              class="text-link hover:underline"
+              >Pomodoro vs. Flowtime vs. 52/17 guide</a
+            >{" "}
+            for recommended rest ratios.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            How do lap splits and fastest/slowest highlights work?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            Click the flag button (or press <code>L</code>) to record a split.
+            Each entry displays both the lap duration and total elapsed time.
+            Once two or more laps are logged, your fastest split is highlighted
+            in blue so you can compare pace at a glance.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            Will my stopwatch reset if I check the World Clock or Focus Clock?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            No. Switching between any tool on the bottom dock keeps the
+            stopwatch running smoothly in the background alongside your YouTube
+            music playback.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            Does Spacebar trigger the stopwatch when I am typing a YouTube link?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            No. Keyboard shortcuts are automatically disabled whenever you are
+            typing inside an input field or viewing another tool.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <ToolCrossLinks activeTool="stopwatch" />
+
+    <!-- Related Guide -->
+    <section class="mt-12 border-t border-hairline pt-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-ink">Related Focus Guides</h2>
+        <a
+          href="/guides/"
+          data-astro-prefetch
+          class="text-xs font-semibold text-link hover:underline"
+        >
+          View all guides &rarr;
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          href="/guides/flowtime-technique-with-stopwatch/"
+          data-astro-prefetch
+          class="bg-canvas/50 border border-hairline rounded-lg p-4 hover:border-hairline-strong/80 transition-colors"
+        >
+          <h3 class="font-semibold text-ink text-xs mb-1">
+            Flowtime Technique With a Stopwatch &amp; Laps
+          </h3>
+          <p class="text-[11px] text-mute leading-relaxed">
+            Track natural focus endurance, proportional break ratios, and study
+            splits without mid-thought alarms.
+          </p>
+        </a>
+        <a
+          href="/guides/pomodoro-vs-flowtime-vs-52-17/"
+          data-astro-prefetch
+          class="bg-canvas/50 border border-hairline rounded-lg p-4 hover:border-hairline-strong/80 transition-colors"
+        >
+          <h3 class="font-semibold text-ink text-xs mb-1">
+            Pomodoro vs. Flowtime vs. 52/17
+          </h3>
+          <p class="text-[11px] text-mute leading-relaxed">
+            Compare structured countdowns with open-ended Flowtime tracking side
+            by side.
+          </p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script slot="schema" type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Zen Aesthetic Stopwatch",
+      "url": "https://aestheticclock.com/stopwatch/",
+      "description": "A minimalist online stopwatch with centisecond precision, lap splits, fastest/slowest highlighting, keyboard shortcuts, Zen Mode, and YouTube background music.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires HTML5, CSS3, and JavaScript support.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <script slot="schema" type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Flowtime timer and how does this stopwatch work for it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Flowtime is an open-ended alternative to Pomodoro where you count upward until your focus naturally fades, then take a proportional break."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do lap splits and fastest/slowest highlights work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click the flag button or press L to record a split. Each entry displays both the lap duration and total elapsed time. Once two or more laps are logged, your fastest split is highlighted in blue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my stopwatch reset if I check the World Clock or Focus Clock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Switching between any tool on the bottom dock keeps the stopwatch running smoothly in the background alongside your YouTube music playback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Spacebar trigger the stopwatch when I am typing a YouTube link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Keyboard shortcuts are automatically disabled whenever you are typing inside an input field or viewing another tool."
+          }
+        }
+      ]
+    }
+  </script>
+</AppShell>

@@ -26,49 +26,118 @@ themeBtn?.addEventListener('click', () => {
 // Initial theme check
 applyTheme(document.documentElement.classList.contains('dark'));
 
-// 2. Mode Switcher (Clock <-> Pomodoro) with HTML5 History Routing
-const isPomoPath = window.location.pathname.endsWith('/pomodoro') || window.location.pathname.endsWith('/pomodoro/');
-let isClockMode = !isPomoPath;
+// 2. Multi-Tool Switcher (Clock <-> Pomodoro <-> Timer <-> Stopwatch <-> World Clock)
+type ToolKey = 'clock' | 'pomodoro' | 'timer' | 'stopwatch' | 'world-clock';
 
-const modeBtn = document.getElementById('ctrl-mode');
-const iconClock = document.querySelector('.icon-clock');
-const iconTimer = document.querySelector('.icon-timer');
-const viewClock = document.getElementById('view-clock');
-const viewPomo = document.getElementById('view-pomo');
-
-const seoArticle = document.getElementById('seo-article');
-const articleCache: { clock?: string; pomodoro?: string } = {};
-if (seoArticle) {
-  if (isPomoPath) {
-    articleCache.pomodoro = seoArticle.innerHTML;
-  } else {
-    articleCache.clock = seoArticle.innerHTML;
-  }
+interface ToolMeta {
+  viewId: string;
+  path: string;
+  title: string;
 }
 
-async function syncModeArticle(toClock: boolean) {
-  if (!seoArticle) return;
-  const key = toClock ? 'clock' : 'pomodoro';
-  document.title = toClock
-    ? 'Zen Aesthetic Clock — Minimalist Online Aesthetic Clock & Focus Timer'
-    : 'Pomodoro Timer Online: Minimalist Aesthetic Focus Clock | Zen Clock';
+const TOOL_MAP: Record<ToolKey, ToolMeta> = {
+  clock: {
+    viewId: 'view-clock',
+    path: '/',
+    title: 'Zen Aesthetic Clock — Minimalist Online Aesthetic Clock & Focus Timer',
+  },
+  pomodoro: {
+    viewId: 'view-pomo',
+    path: '/pomodoro/',
+    title: 'Pomodoro Timer Online: Minimalist Aesthetic Focus Clock | Zen Clock',
+  },
+  timer: {
+    viewId: 'view-timer',
+    path: '/timer/',
+    title: 'Countdown Timer Online — Minimalist Aesthetic Timer | Zen Clock',
+  },
+  stopwatch: {
+    viewId: 'view-stopwatch',
+    path: '/stopwatch/',
+    title: 'Online Stopwatch with Laps — Minimalist Study & Flowtime Timer | Zen Clock',
+  },
+  'world-clock': {
+    viewId: 'view-world-clock',
+    path: '/world-clock/',
+    title: 'World Clock Online — Minimalist Multi-Timezone Clock | Zen Clock',
+  },
+};
 
-  if (articleCache[key]) {
-    seoArticle.innerHTML = articleCache[key]!;
+const ALL_TOOL_KEYS = Object.keys(TOOL_MAP) as ToolKey[];
+
+function resolveToolFromPath(pathname: string): ToolKey | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/') return 'clock';
+  if (clean === '/pomodoro') return 'pomodoro';
+  if (clean === '/timer') return 'timer';
+  if (clean === '/stopwatch') return 'stopwatch';
+  if (clean === '/world-clock') return 'world-clock';
+  return null;
+}
+
+let activeTool: ToolKey = resolveToolFromPath(window.location.pathname) || 'clock';
+let switchToken = 0;
+
+const modeBtn = document.getElementById('ctrl-mode');
+const toolSwitcherPanel = document.getElementById('tool-switcher-panel');
+let isToolMenuOpen = false;
+
+function openToolMenu() {
+  if (!toolSwitcherPanel) return;
+  toolSwitcherPanel.classList.remove('opacity-0', 'invisible', 'scale-95', 'pointer-events-none');
+  toolSwitcherPanel.classList.add('opacity-100', 'visible', 'scale-100', 'pointer-events-auto');
+  modeBtn?.setAttribute('aria-expanded', 'true');
+  isToolMenuOpen = true;
+}
+
+function closeToolMenu() {
+  if (!toolSwitcherPanel) return;
+  toolSwitcherPanel.classList.remove('opacity-100', 'visible', 'scale-100', 'pointer-events-auto');
+  toolSwitcherPanel.classList.add('opacity-0', 'invisible', 'scale-95', 'pointer-events-none');
+  modeBtn?.setAttribute('aria-expanded', 'false');
+  isToolMenuOpen = false;
+}
+
+modeBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (isToolMenuOpen) closeToolMenu();
+  else openToolMenu();
+});
+
+document.addEventListener('click', (e) => {
+  if (!isToolMenuOpen) return;
+  const target = e.target as HTMLElement;
+  if (toolSwitcherPanel && modeBtn && !toolSwitcherPanel.contains(target) && !modeBtn.contains(target)) {
+    closeToolMenu();
+  }
+});
+
+const seoArticle = document.getElementById('seo-article');
+const articleCache: Partial<Record<ToolKey, string>> = {};
+if (seoArticle) {
+  articleCache[activeTool] = seoArticle.innerHTML;
+}
+
+async function syncToolArticle(tool: ToolKey) {
+  if (!seoArticle) return;
+  document.title = TOOL_MAP[tool].title;
+
+  if (articleCache[tool]) {
+    seoArticle.innerHTML = articleCache[tool]!;
     return;
   }
 
   try {
-    const res = await fetch(toClock ? '/' : '/pomodoro/');
+    const res = await fetch(TOOL_MAP[tool].path);
     if (!res.ok) return;
     const html = await res.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const fetchedArticle = doc.getElementById('seo-article');
     if (fetchedArticle) {
-      articleCache[key] = fetchedArticle.innerHTML;
-      // Only apply if user is still in the target mode
-      if (isClockMode === toClock) {
-        seoArticle.innerHTML = articleCache[key]!;
+      articleCache[tool] = fetchedArticle.innerHTML;
+      // Only apply if user is still on the requested tool
+      if (activeTool === tool) {
+        seoArticle.innerHTML = articleCache[tool]!;
       }
     }
   } catch {
@@ -76,88 +145,94 @@ async function syncModeArticle(toClock: boolean) {
   }
 }
 
-function updateModeUI(toClock: boolean, updateHistory: boolean = true) {
-  if (toClock) {
-    iconClock?.classList.remove('hidden');
-    iconTimer?.classList.add('hidden');
-
-    syncModeArticle(true);
-
-    // Fade out Pomodoro timer
-    viewPomo?.classList.add('opacity-0', 'pointer-events-none');
-    setTimeout(() => {
-      viewPomo?.classList.add('hidden');
-      viewClock?.classList.remove('hidden');
-      // Force browser layout reflow
-      if (viewClock) {
-        (viewClock as HTMLElement).offsetHeight;
-      }
-      viewClock?.classList.remove('opacity-0', 'pointer-events-none');
-    }, 300);
-
-    if (updateHistory && window.location.pathname !== '/') {
-      window.history.pushState({ mode: 'clock' }, '', '/');
+function updateToolButtonStyles(tool: ToolKey) {
+  document.querySelectorAll('#desktop-tool-bar [data-tool-link]').forEach((el) => {
+    const key = (el as HTMLElement).dataset.toolLink as ToolKey;
+    if (key === tool) {
+      el.className = 'text-ink bg-canvas border border-hairline shadow-xs rounded-full p-1.5 transition-colors group relative';
+    } else {
+      el.className = 'text-mute hover:text-ink border border-transparent rounded-full p-1.5 transition-colors group relative';
     }
-  } else {
-    iconClock?.classList.add('hidden');
-    iconTimer?.classList.remove('hidden');
+  });
+  document.querySelectorAll('#tool-switcher-panel [data-tool-link]').forEach((el) => {
+    const key = (el as HTMLElement).dataset.toolLink as ToolKey;
+    if (key === tool) {
+      el.className = 'flex items-center space-x-2.5 px-3 py-2 rounded-md bg-canvas text-ink font-semibold text-xs border border-hairline';
+    } else {
+      el.className = 'flex items-center space-x-2.5 px-3 py-2 rounded-md text-body hover:text-ink hover:bg-canvas/70 text-xs transition-colors border border-transparent';
+    }
+  });
+}
 
-    syncModeArticle(false);
+function switchTool(targetTool: ToolKey, updateHistory: boolean = true) {
+  closeToolMenu();
+  if (targetTool === activeTool && updateHistory) return;
 
-    // Fade out Clock widget
-    viewClock?.classList.add('opacity-0', 'pointer-events-none');
-    setTimeout(() => {
-      viewClock?.classList.add('hidden');
-      viewPomo?.classList.remove('hidden');
-      // Force browser layout reflow
-      if (viewPomo) {
-        (viewPomo as HTMLElement).offsetHeight;
+  activeTool = targetTool;
+  const currentToken = ++switchToken;
+
+  updateToolButtonStyles(targetTool);
+  syncToolArticle(targetTool);
+
+  // Fade out all currently visible tool views
+  ALL_TOOL_KEYS.forEach((key) => {
+    const viewEl = document.getElementById(TOOL_MAP[key].viewId);
+    if (viewEl && key !== targetTool) {
+      viewEl.classList.add('opacity-0', 'pointer-events-none');
+    }
+  });
+
+  setTimeout(() => {
+    if (currentToken !== switchToken) return;
+    ALL_TOOL_KEYS.forEach((key) => {
+      const viewEl = document.getElementById(TOOL_MAP[key].viewId);
+      if (!viewEl) return;
+      if (key === targetTool) {
+        viewEl.classList.remove('hidden');
+        // Force browser layout reflow for smooth fade-in
+        (viewEl as HTMLElement).offsetHeight;
+        viewEl.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        viewEl.classList.add('hidden', 'opacity-0', 'pointer-events-none');
       }
-      viewPomo?.classList.remove('opacity-0', 'pointer-events-none');
-    }, 300);
+    });
+  }, 220);
 
-    if (updateHistory && !window.location.pathname.endsWith('/pomodoro') && !window.location.pathname.endsWith('/pomodoro/')) {
-      window.history.pushState({ mode: 'pomodoro' }, '', '/pomodoro/');
+  if (updateHistory) {
+    const targetPath = TOOL_MAP[targetTool].path;
+    const currentClean = window.location.pathname.replace(/\/+$/, '') || '/';
+    const targetClean = targetPath.replace(/\/+$/, '') || '/';
+    if (currentClean !== targetClean) {
+      window.history.pushState({ tool: targetTool }, '', targetPath);
     }
   }
 }
 
-// Handle click on Mode Switcher
-modeBtn?.addEventListener('click', () => {
-  isClockMode = !isClockMode;
-  updateModeUI(isClockMode, true);
-});
-
 // Handle browser back/forward buttons
 window.addEventListener('popstate', () => {
-  const isPomo = window.location.pathname.endsWith('/pomodoro') || window.location.pathname.endsWith('/pomodoro/');
-  isClockMode = !isPomo;
-  updateModeUI(isClockMode, false);
+  const matched = resolveToolFromPath(window.location.pathname);
+  if (matched) {
+    switchTool(matched, false);
+  }
 });
 
-// Intercept internal navigation to / and /pomodoro/ on app views to prevent page reload and keep YouTube music playing
+// Intercept internal navigation to any of the 5 tool routes when on a tool page so YouTube music never reloads
 document.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!resolveToolFromPath(window.location.pathname)) return;
   const target = (e.target as HTMLElement).closest('a');
-  if (!target) return;
+  if (!target || target.target === '_blank') return;
   const href = target.getAttribute('href');
-  if (href === '/pomodoro/' || href === '/pomodoro') {
-    if (window.location.pathname === '/' || window.location.pathname.startsWith('/pomodoro')) {
-      e.preventDefault();
-      if (isClockMode) {
-        isClockMode = false;
-        updateModeUI(false, true);
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!href || !href.startsWith('/')) return;
+  const targetTool = resolveToolFromPath(href);
+  if (targetTool) {
+    e.preventDefault();
+    if (targetTool !== activeTool) {
+      switchTool(targetTool, true);
+    } else {
+      closeToolMenu();
     }
-  } else if (href === '/') {
-    if (window.location.pathname === '/' || window.location.pathname.startsWith('/pomodoro')) {
-      e.preventDefault();
-      if (!isClockMode) {
-        isClockMode = true;
-        updateModeUI(true, true);
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 });
 
@@ -554,6 +629,7 @@ zenBtn?.addEventListener('click', enterZen);
 
 function enterZen() {
   isZen = true;
+  closeToolMenu();
   updatePlayerVisibility();
 
   // Scale up and add glow to the display

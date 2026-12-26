@@ -1,0 +1,400 @@
+---
+
+---
+
+<div
+  id="world-clock-container"
+  class="flex flex-col items-center justify-center space-y-5 w-full max-w-4xl px-4"
+>
+  <!-- Top Controls Row -->
+  <div
+    class="relative flex items-center justify-center space-x-2.5 transition-all duration-1000 group-data-[zen=true]/zen:opacity-0 group-data-[zen=true]/zen:pointer-events-none group-data-[zen=true]/zen:-translate-y-2"
+  >
+    <button
+      type="button"
+      id="wc-format-toggle"
+      class="btn-secondary text-xs px-3.5 py-1.5 font-mono text-body hover:text-ink"
+      aria-label="Toggle 12-hour or 24-hour format"
+    >
+      24H
+    </button>
+
+    <button
+      type="button"
+      id="wc-add-toggle"
+      class="btn-primary text-xs px-4 py-1.5 flex items-center space-x-1.5"
+      aria-label="Add City or Time Zone"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><path d="M5 12h14"></path><path d="M12 5v14"></path></svg
+      >
+      <span>Add City</span>
+    </button>
+
+    <!-- Searchable City Picker Dropdown -->
+    <div
+      id="wc-add-panel"
+      class="absolute top-11 left-1/2 -translate-x-1/2 z-30 w-64 sm:w-72 bg-canvas-soft border border-hairline rounded-lg p-3 shadow-xl opacity-0 invisible scale-95 pointer-events-none transition-all duration-200 flex flex-col space-y-2"
+    >
+      <input
+        type="text"
+        id="wc-search-input"
+        placeholder="Search city or timezone..."
+        aria-label="Search city or timezone"
+        class="w-full bg-canvas border border-hairline text-xs px-2.5 py-1.5 rounded outline-none text-ink placeholder:text-mute/60 focus:border-ink transition-colors"
+      />
+      <ul
+        id="wc-city-options"
+        class="max-h-52 overflow-y-auto divide-y divide-hairline/60 text-xs"
+      >
+      </ul>
+    </div>
+  </div>
+
+  <!-- Live World Clocks Grid -->
+  <div
+    id="wc-grid"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full max-h-[52vh] overflow-y-auto p-1"
+  >
+  </div>
+</div>
+
+<script>
+  interface CityDef {
+    id: string;
+    city: string;
+    region: string;
+    tz: string;
+  }
+
+  const LOCAL_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+
+  const CITY_CATALOG: CityDef[] = [
+    { id: "local", city: "Local Time", region: LOCAL_TZ, tz: LOCAL_TZ },
+    { id: "utc", city: "UTC / GMT", region: "Coordinated Universal", tz: "UTC" },
+    { id: "nyc", city: "New York", region: "United States", tz: "America/New_York" },
+    { id: "sf", city: "San Francisco", region: "United States", tz: "America/Los_Angeles" },
+    { id: "chi", city: "Chicago", region: "United States", tz: "America/Chicago" },
+    { id: "den", city: "Denver", region: "United States", tz: "America/Denver" },
+    { id: "tor", city: "Toronto", region: "Canada", tz: "America/Toronto" },
+    { id: "hnl", city: "Honolulu", region: "United States", tz: "Pacific/Honolulu" },
+    { id: "sao", city: "São Paulo", region: "Brazil", tz: "America/Sao_Paulo" },
+    { id: "lon", city: "London", region: "United Kingdom", tz: "Europe/London" },
+    { id: "par", city: "Paris", region: "France", tz: "Europe/Paris" },
+    { id: "ber", city: "Berlin", region: "Germany", tz: "Europe/Berlin" },
+    { id: "ams", city: "Amsterdam", region: "Netherlands", tz: "Europe/Amsterdam" },
+    { id: "zur", city: "Zurich", region: "Switzerland", tz: "Europe/Zurich" },
+    { id: "ist", city: "Istanbul", region: "Turkey", tz: "Europe/Istanbul" },
+    { id: "cai", city: "Cairo", region: "Egypt", tz: "Africa/Cairo" },
+    { id: "dxb", city: "Dubai", region: "UAE", tz: "Asia/Dubai" },
+    { id: "bom", city: "Mumbai / Delhi", region: "India (IST)", tz: "Asia/Kolkata" },
+    { id: "bkk", city: "Bangkok", region: "Thailand", tz: "Asia/Bangkok" },
+    { id: "sin", city: "Singapore", region: "Singapore", tz: "Asia/Singapore" },
+    { id: "hkg", city: "Hong Kong", region: "Hong Kong", tz: "Asia/Hong_Kong" },
+    { id: "sha", city: "Shanghai", region: "China", tz: "Asia/Shanghai" },
+    { id: "sel", city: "Seoul", region: "South Korea", tz: "Asia/Seoul" },
+    { id: "tyo", city: "Tokyo", region: "Japan", tz: "Asia/Tokyo" },
+    { id: "syd", city: "Sydney", region: "Australia", tz: "Australia/Sydney" },
+    { id: "akl", city: "Auckland", region: "New Zealand", tz: "Pacific/Auckland" },
+  ];
+
+  const DEFAULT_IDS = ["local", "nyc", "lon", "tyo"];
+
+  let selectedIds: string[] = (() => {
+    try {
+      const parsed = JSON.parse(
+        localStorage.getItem("aesthetic-world-clocks") || "[]",
+      );
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.filter((id) => CITY_CATALOG.some((c) => c.id === id));
+      }
+    } catch {
+      // Fallback
+    }
+    return [...DEFAULT_IDS];
+  })();
+
+  let use24Hour = localStorage.getItem("aesthetic-world-clock-24h") !== "false";
+  let isPickerOpen = false;
+
+  const wcGrid = document.getElementById("wc-grid");
+  const wcFormatBtn = document.getElementById("wc-format-toggle");
+  const wcAddToggle = document.getElementById("wc-add-toggle");
+  const wcAddPanel = document.getElementById("wc-add-panel");
+  const wcSearchInput = document.getElementById(
+    "wc-search-input",
+  ) as HTMLInputElement;
+  const wcCityOptions = document.getElementById("wc-city-options");
+
+  function saveSelected() {
+    localStorage.setItem("aesthetic-world-clocks", JSON.stringify(selectedIds));
+  }
+
+  function getTzOffsetMinutes(date: Date, tz: string): number {
+    try {
+      const utcDate = new Date(date.toLocaleString("en-US", { timeZone: "UTC" }));
+      const tzDate = new Date(date.toLocaleString("en-US", { timeZone: tz }));
+      return Math.round((tzDate.getTime() - utcDate.getTime()) / 60000);
+    } catch {
+      return 0;
+    }
+  }
+
+  function formatUtcOffset(offsetMin: number): string {
+    const sign = offsetMin >= 0 ? "+" : "-";
+    const abs = Math.abs(offsetMin);
+    const hrs = Math.floor(abs / 60);
+    const mins = abs % 60;
+    return mins === 0
+      ? `UTC${sign}${hrs}`
+      : `UTC${sign}${hrs}:${String(mins).padStart(2, "0")}`;
+  }
+
+  function formatDiffLabel(diffMin: number): string {
+    if (diffMin === 0) return "Same time";
+    const sign = diffMin > 0 ? "+" : "−";
+    const absHrs = Math.abs(diffMin) / 60;
+    const formatted = Number.isInteger(absHrs) ? String(absHrs) : absHrs.toFixed(1);
+    return `${sign}${formatted}h`;
+  }
+
+  function getLocalHour24(date: Date, tz: string): number {
+    try {
+      const hr = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        hour: "numeric",
+        hour12: false,
+      }).format(date);
+      return Number(hr) % 24;
+    } catch {
+      return 12;
+    }
+  }
+
+  function renderGrid() {
+    if (!wcGrid) return;
+    const now = new Date();
+    const localOffset = getTzOffsetMinutes(now, LOCAL_TZ);
+
+    const colsClass =
+      selectedIds.length === 1
+        ? "grid-cols-1 max-w-xs mx-auto"
+        : selectedIds.length === 2
+          ? "grid-cols-1 sm:grid-cols-2 max-w-xl mx-auto"
+          : selectedIds.length === 3
+            ? "grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto"
+            : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
+
+    wcGrid.className = `grid ${colsClass} gap-3 sm:gap-4 w-full max-h-[52vh] overflow-y-auto p-1`;
+
+    wcGrid.innerHTML = selectedIds
+      .map((id) => {
+        const city = CITY_CATALOG.find((c) => c.id === id);
+        if (!city) return "";
+        const timeStr = new Intl.DateTimeFormat("en-US", {
+          timeZone: city.tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: !use24Hour,
+        }).format(now);
+        const dateStr = new Intl.DateTimeFormat("en-US", {
+          timeZone: city.tz,
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+        }).format(now);
+        const tzOffset = getTzOffsetMinutes(now, city.tz);
+        const diffLabel =
+          city.id === "local"
+            ? "Your device"
+            : formatDiffLabel(tzOffset - localOffset);
+        const hour24 = getLocalHour24(now, city.tz);
+        const isDay = hour24 >= 6 && hour24 < 18;
+        const canRemove = selectedIds.length > 1;
+
+        return `<div class="relative group/card bg-canvas-soft/80 dark:bg-canvas-soft/75 backdrop-blur-md border border-hairline rounded-xl p-4 sm:p-5 shadow-sm hover:border-hairline-strong/80 transition-all flex flex-col justify-between select-none" data-wc-card="${city.id}">
+          ${
+            canRemove
+              ? `<button type="button" data-remove-city="${city.id}" aria-label="Remove ${city.city}" class="wc-remove-btn absolute top-2.5 right-2.5 text-mute/60 hover:text-ink transition-opacity opacity-100 sm:opacity-0 sm:group-hover/card:opacity-100 group-data-[zen=true]/zen:opacity-0 group-data-[zen=true]/zen:pointer-events-none p-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>`
+              : ""
+          }
+          <div class="flex items-center space-x-1.5 mb-2">
+            <span class="inline-flex items-center text-mute" title="${isDay ? "Daytime" : "Nighttime"}">
+              ${
+                isDay
+                  ? `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`
+                  : `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`
+              }
+            </span>
+            <h2 class="text-sm font-semibold text-ink truncate pr-4">${city.city}</h2>
+          </div>
+          <div class="font-sans font-semibold text-2xl sm:text-3xl tracking-tight text-ink tabular-nums leading-tight my-1" data-wc-time="${city.id}">${timeStr}</div>
+          <div class="flex items-center justify-between text-[10px] font-mono text-mute mt-2 pt-2 border-t border-hairline/70">
+            <span data-wc-date="${city.id}">${dateStr}</span>
+            <span>${formatUtcOffset(tzOffset)}</span>
+          </div>
+          <div class="text-[10px] text-body mt-1">${diffLabel}</div>
+        </div>`;
+      })
+      .join("");
+
+    wcGrid.querySelectorAll(".wc-remove-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = (btn as HTMLElement).dataset.removeCity;
+        if (!id || selectedIds.length <= 1) return;
+        selectedIds = selectedIds.filter((item) => item !== id);
+        saveSelected();
+        renderGrid();
+        renderCityOptions(wcSearchInput?.value || "");
+      });
+    });
+  }
+
+  function updateTimesOnly() {
+    if (!wcGrid) return;
+    const now = new Date();
+    selectedIds.forEach((id) => {
+      const city = CITY_CATALOG.find((c) => c.id === id);
+      if (!city) return;
+      const timeEl = wcGrid.querySelector(`[data-wc-time="${id}"]`);
+      const dateEl = wcGrid.querySelector(`[data-wc-date="${id}"]`);
+      if (timeEl) {
+        timeEl.textContent = new Intl.DateTimeFormat("en-US", {
+          timeZone: city.tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: !use24Hour,
+        }).format(now);
+      }
+      if (dateEl) {
+        dateEl.textContent = new Intl.DateTimeFormat("en-US", {
+          timeZone: city.tz,
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+        }).format(now);
+      }
+    });
+  }
+
+  function renderCityOptions(filter: string = "") {
+    if (!wcCityOptions) return;
+    const q = filter.trim().toLowerCase();
+    const matches = CITY_CATALOG.filter(
+      (c) =>
+        !selectedIds.includes(c.id) &&
+        (c.city.toLowerCase().includes(q) ||
+          c.region.toLowerCase().includes(q) ||
+          c.tz.toLowerCase().includes(q)),
+    );
+
+    if (matches.length === 0) {
+      wcCityOptions.innerHTML = `<li class="py-3 text-center text-mute text-[11px]">No matching cities available</li>`;
+      return;
+    }
+
+    wcCityOptions.innerHTML = matches
+      .map(
+        (c) => `<li>
+          <button type="button" data-add-city="${c.id}" class="w-full text-left px-2 py-2 hover:bg-canvas rounded transition-colors flex items-center justify-between">
+            <div>
+              <div class="font-medium text-ink">${c.city}</div>
+              <div class="text-[10px] text-mute">${c.region}</div>
+            </div>
+            <span class="text-[10px] font-mono text-link">+ Add</span>
+          </button>
+        </li>`,
+      )
+      .join("");
+
+    wcCityOptions.querySelectorAll("[data-add-city]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = (btn as HTMLElement).dataset.addCity;
+        if (!id || selectedIds.includes(id)) return;
+        selectedIds.push(id);
+        saveSelected();
+        renderGrid();
+        renderCityOptions(wcSearchInput?.value || "");
+      });
+    });
+  }
+
+  function openPicker() {
+    if (!wcAddPanel) return;
+    renderCityOptions(wcSearchInput?.value || "");
+    wcAddPanel.classList.remove("opacity-0", "invisible", "scale-95", "pointer-events-none");
+    wcAddPanel.classList.add("opacity-100", "visible", "scale-100", "pointer-events-auto");
+    isPickerOpen = true;
+    setTimeout(() => wcSearchInput?.focus(), 50);
+  }
+
+  function closePicker() {
+    if (!wcAddPanel) return;
+    wcAddPanel.classList.remove("opacity-100", "visible", "scale-100", "pointer-events-auto");
+    wcAddPanel.classList.add("opacity-0", "invisible", "scale-95", "pointer-events-none");
+    isPickerOpen = false;
+  }
+
+  wcFormatBtn?.addEventListener("click", () => {
+    use24Hour = !use24Hour;
+    localStorage.setItem("aesthetic-world-clock-24h", String(use24Hour));
+    if (wcFormatBtn) wcFormatBtn.textContent = use24Hour ? "24H" : "12H";
+    updateTimesOnly();
+  });
+
+  wcAddToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (isPickerOpen) closePicker();
+    else openPicker();
+  });
+
+  wcSearchInput?.addEventListener("input", () => {
+    renderCityOptions(wcSearchInput.value);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!isPickerOpen) return;
+    const target = e.target as HTMLElement;
+    if (
+      wcAddPanel &&
+      wcAddToggle &&
+      !wcAddPanel.contains(target) &&
+      !wcAddToggle.contains(target)
+    ) {
+      closePicker();
+    }
+  });
+
+  // Close picker on Zen Mode
+  const mainContainer = document.getElementById("main-container");
+  if (mainContainer) {
+    new MutationObserver((mutations) => {
+      mutations.forEach((m) => {
+        if (
+          m.attributeName === "data-zen" &&
+          mainContainer.getAttribute("data-zen") === "true"
+        ) {
+          closePicker();
+        }
+      });
+    }).observe(mainContainer, { attributes: true });
+  }
+
+  // Initialize
+  if (wcFormatBtn) wcFormatBtn.textContent = use24Hour ? "24H" : "12H";
+  renderGrid();
+  setInterval(updateTimesOnly, 1000);
+</script>

@@ -25,42 +25,60 @@ const { activePage = "" } = Astro.props;
     >
     <span>Zen Aesthetic Clock</span>
   </a>
-  <nav class="flex flex-wrap items-center gap-x-4 gap-y-1">
+  <nav class="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
     <a
       href="/pomodoro/"
       data-astro-prefetch
-      class="text-sm transition-colors text-body hover:text-ink font-semibold"
+      class="text-xs sm:text-sm transition-colors text-body hover:text-ink font-semibold"
       >Pomodoro</a
     >
     <a
+      href="/timer/"
+      data-astro-prefetch
+      class="text-xs sm:text-sm transition-colors text-body hover:text-ink font-semibold"
+      >Timer</a
+    >
+    <a
+      href="/stopwatch/"
+      data-astro-prefetch
+      class="text-xs sm:text-sm transition-colors text-body hover:text-ink font-semibold"
+      >Stopwatch</a
+    >
+    <a
+      href="/world-clock/"
+      data-astro-prefetch
+      class="text-xs sm:text-sm transition-colors text-body hover:text-ink font-semibold"
+      >World Clock</a
+    >
+    <span class="hidden sm:inline text-[11px] text-hairline-strong select-none">/</span>
+    <a
       href="/guides/"
       data-astro-prefetch
-      class={`text-sm transition-colors ${activePage === "guides" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
+      class={`text-xs sm:text-sm transition-colors ${activePage === "guides" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
       >Guides</a
     >
     <a
       href="/about/"
       data-astro-prefetch
-      class={`text-sm transition-colors ${activePage === "about" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
+      class={`text-xs sm:text-sm transition-colors ${activePage === "about" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
       >About</a
     >
     <a
       href="/contact/"
       data-astro-prefetch
-      class={`text-sm transition-colors ${activePage === "contact" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
+      class={`text-xs sm:text-sm transition-colors ${activePage === "contact" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
       >Contact</a
     >
-
     <a
       href="/privacy/"
       data-astro-prefetch
-      class={`text-sm transition-colors ${activePage === "privacy" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
+      class={`text-xs sm:text-sm transition-colors ${activePage === "privacy" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
       >Privacy</a
     >
     <a
       href="/terms/"
       data-astro-prefetch
-      class={`text-sm transition-colors ${activePage === "terms" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
+      class={`text-xs sm:text-sm transition-colors ${activePage === "terms" ? "text-ink font-bold" : "text-body hover:text-ink font-semibold"}`}
       >Terms</a
     >
   </nav>

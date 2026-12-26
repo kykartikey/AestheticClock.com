@@ -1,0 +1,222 @@
+---
+import AppShell from "../components/AppShell.astro";
+import ToolCrossLinks from "../components/ToolCrossLinks.astro";
+---
+
+<AppShell
+  activeTool="timer"
+  title="Countdown Timer Online — Minimalist Aesthetic Timer | Zen Clock"
+  description="A free, minimalist countdown timer online with one-click presets (5m to 90m), custom HH:MM:SS duration, visual progress bar, gentle chime, Zen Mode, and uninterrupted YouTube focus music."
+  keywords="countdown timer, countdown timer online, aesthetic countdown timer, online study timer, exam countdown timer, presentation timer, custom timer online, minimalist timer, fullscreen countdown timer, timer with music"
+  canonicalUrl="https://aestheticclock.com/timer/"
+>
+  <div
+    id="seo-content-timer"
+    class="prose prose-sm dark:prose-invert max-w-none space-y-6"
+  >
+    <h1 class="text-2xl font-bold text-ink tracking-tight">
+      Minimalist Online Countdown Timer with Presets &amp; Chime
+    </h1>
+    <p class="text-sm leading-relaxed">
+      Need a clean visual timer for a mock exam, presentation, standup meeting,
+      reading sprint, or quick break—without opening a noisy phone app? Our
+      online countdown timer gives you one-click presets from 5 to 90 minutes,
+      full custom <code>HH:MM:SS</code> control, a subtle horizontal progress
+      bar, and a gentle synthesized completion chime that automatically ducks
+      your background YouTube music.
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Built for Real Laptop Workflows
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Desktop operating systems bury timers inside multi-tab utility apps that
+      are awkward to project on a second screen or keep visible during a video
+      call. Running a calm countdown inside a browser tab lets you drag it onto
+      a side monitor, press Zen Mode for fullscreen readability, and keep your
+      background focus playlist running uninterrupted while you work.
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Drift-Free Timing Even in Background Tabs
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Unlike basic JavaScript timers that lose seconds whenever a laptop browser
+      throttles background tabs, this countdown tracks time against a real target
+      timestamp (<code>Date.now()</code>). Whether you stay inside Zen Mode or
+      switch over to documents, spreadsheets, or code editors, the remaining
+      duration stays accurate down to the second.
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      When to Use a Countdown Timer vs. Pomodoro
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Use the Countdown Timer for single, fixed-duration events where you want a
+      clear finish line without automatic break transitions: practice tests (60m
+      or 90m), lightning talks (5m or 10m), brainstorming sprints (15m), or deep
+      single-task blocks (45m). When you want repeating focus-and-break cycles
+      with a 4-round tracker, switch seamlessly to our{" "}
+      <a
+        href="/pomodoro/"
+        data-tool-link="pomodoro"
+        class="text-link hover:underline">Pomodoro Timer</a
+      >
+      with zero audio interruption.
+    </p>
+
+    <section id="faq" class="mt-12 border-t border-hairline pt-8">
+      <h2 class="text-xl font-bold text-ink mb-6">
+        Frequently Asked Questions (FAQ)
+      </h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            How do I set a custom countdown duration?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            Click any preset pill (5m, 10m, 15m, 30m, 45m, 60m, or 90m), or tap
+            the gear icon next to the presets to enter exact Hours (0–23),
+            Minutes (0–59), and Seconds (0–59), then click &ldquo;Set
+            Timer&rdquo;. Your chosen duration is remembered automatically in
+            local storage.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            Does the countdown timer keep running accurately if I switch tabs?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            Yes. Because it calculates remaining time from a fixed end timestamp
+            rather than blindly subtracting one second per tick, browser tab
+            throttling will not cause the timer to drift or fall behind.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            Will the completion chime wake me up or startle me over music?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            The chime uses soft harmonic sine tones synthesized directly in your
+            browser. If YouTube background music is playing, the app temporarily
+            lowers music volume while the chime plays, then fades it cleanly
+            back up afterward.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            Can I use this timer for mock exams or presentations?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            Yes. Click the Sparkles icon to enter fullscreen Zen Mode—leaving
+            only the crisp countdown digits and horizontal progress bar visible
+            across the room with zero distracting buttons or banners.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <ToolCrossLinks activeTool="timer" />
+
+    <!-- Related Guide -->
+    <section class="mt-12 border-t border-hairline pt-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-ink">Related Focus Guides</h2>
+        <a
+          href="/guides/"
+          data-astro-prefetch
+          class="text-xs font-semibold text-link hover:underline"
+        >
+          View all guides &rarr;
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          href="/guides/timeboxing-and-countdown-timers/"
+          data-astro-prefetch
+          class="bg-canvas/50 border border-hairline rounded-lg p-4 hover:border-hairline-strong/80 transition-colors"
+        >
+          <h3 class="font-semibold text-ink text-xs mb-1">
+            Timeboxing With Countdown Timers
+          </h3>
+          <p class="text-[11px] text-mute leading-relaxed">
+            How fixed finish lines beat Parkinson&rsquo;s Law for mock exams,
+            presentations, and deep work sprints.
+          </p>
+        </a>
+        <a
+          href="/guides/pomodoro-technique-guide/"
+          data-astro-prefetch
+          class="bg-canvas/50 border border-hairline rounded-lg p-4 hover:border-hairline-strong/80 transition-colors"
+        >
+          <h3 class="font-semibold text-ink text-xs mb-1">
+            Complete Pomodoro Technique Guide
+          </h3>
+          <p class="text-[11px] text-mute leading-relaxed">
+            When to switch from a one-off countdown to repeating focus and break
+            cycles.
+          </p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script slot="schema" type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Zen Aesthetic Countdown Timer",
+      "url": "https://aestheticclock.com/timer/",
+      "description": "A minimalist online countdown timer with presets, custom HH:MM:SS duration, visual progress bar, completion chime, Zen Mode, and YouTube background music.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires HTML5, CSS3, and JavaScript support.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <script slot="schema" type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I set a custom countdown duration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click any preset pill (5m, 10m, 15m, 30m, 45m, 60m, or 90m), or tap the gear icon next to the presets to enter exact Hours (0–23), Minutes (0–59), and Seconds (0–59), then click Set Timer. Your chosen duration is remembered automatically in local storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the countdown timer keep running accurately if I switch tabs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Because it calculates remaining time from a fixed end timestamp rather than blindly subtracting one second per tick, browser tab throttling will not cause the timer to drift or fall behind."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the completion chime wake me up or startle me over music?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The chime uses soft harmonic sine tones synthesized directly in your browser. If YouTube background music is playing, the app temporarily lowers music volume while the chime plays, then restores it afterward."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this timer for mock exams or presentations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Click the Sparkles icon to enter fullscreen Zen Mode—leaving only the crisp countdown digits and horizontal progress bar visible across the room with zero distracting buttons or banners."
+          }
+        }
+      ]
+    }
+  </script>
+</AppShell>

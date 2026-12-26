@@ -1,0 +1,215 @@
+---
+import AppShell from "../components/AppShell.astro";
+import ToolCrossLinks from "../components/ToolCrossLinks.astro";
+---
+
+<AppShell
+  activeTool="world-clock"
+  title="World Clock Online — Minimalist Multi-Timezone Clock | Zen Clock"
+  description="Track current local time across New York, London, Tokyo, Mumbai, Sydney, UTC, and 25+ global cities with day/night indicators, UTC offsets, 12h/24h toggle, and time difference labels."
+  keywords="world clock, world clock online, aesthetic world clock, minimalist world clock, multi timezone clock, time zone comparison, remote work clock, global time clock, current time worldwide, UTC clock"
+  canonicalUrl="https://aestheticclock.com/world-clock/"
+>
+  <div
+    id="seo-content-world-clock"
+    class="prose prose-sm dark:prose-invert max-w-none space-y-6"
+  >
+    <h1 class="text-2xl font-bold text-ink tracking-tight">
+      Minimalist World Clock: Compare Global Time Zones at a Glance
+    </h1>
+    <p class="text-sm leading-relaxed">
+      Coordinating remote meetings, distributed engineering teams, online
+      classes, or calls with family overseas shouldn&rsquo;t require mental
+      timezone math. Our aesthetic World Clock displays live local time,
+      day/night icons, UTC offsets, and exact hour differences from your laptop
+      across more than 25 global cities—all inside a clean, calm grid saved
+      automatically in your browser.
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Accurate Daylight Saving Time Without External APIs
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Every clock card calculates time directly through your browser&rsquo;s
+      native IANA timezone database (<code>Intl.DateTimeFormat</code>). That
+      means zero lag, complete privacy, and automatic Daylight Saving Time (DST)
+      adjustments for North America, Europe, Australia, and beyond—including
+      half-hour zones like India Standard Time (<code>UTC+5:30</code>).
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Customize Your Global Dashboard
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Click <strong>Add City</strong> to search by city name, country, or IANA
+      timezone (e.g., <em>New York</em>, <em>IST</em>, <em>Singapore</em>,{" "}
+      <em>UTC</em>), hover over any card to remove it, and switch effortlessly
+      between 24-hour and 12-hour formats. Your chosen layout persists locally
+      in your browser so your remote-work dashboard opens exactly how you left
+      it.
+    </p>
+
+    <h2 class="text-lg font-semibold text-ink mt-6">
+      Instant Day/Night &amp; Offset Awareness
+    </h2>
+    <p class="text-sm leading-relaxed">
+      Before pinging a teammate in another hemisphere, glance at the subtle sun
+      or moon indicator next to each city name alongside the offset label (for
+      example, <code>+9.5h</code> or <code>−4.5h</code> relative to your
+      device). Enter Zen Mode to leave your global clock wall floating cleanly
+      on a secondary display during work hours.
+    </p>
+
+    <section id="faq" class="mt-12 border-t border-hairline pt-8">
+      <h2 class="text-xl font-bold text-ink mb-6">
+        Frequently Asked Questions (FAQ)
+      </h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            How does the World Clock handle Daylight Saving Time (DST)?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            It uses the browser&rsquo;s built-in IANA timezone engine via{" "}
+            <code>Intl.DateTimeFormat</code>, so seasonal clock shifts in
+            regions like the US, UK, EU, and Australia update automatically on
+            the exact transition date.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            Will my selected cities stay saved after I close the tab?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            Yes. Both your selected cities and 12h/24h preference are stored
+            locally in your browser&rsquo;s <code>localStorage</code> with no
+            account required.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            What do the sun and moon icons next to each city mean?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            A sun icon indicates local daytime hours (06:00–17:59), while a moon
+            icon indicates evening or nighttime (18:00–05:59) so you can quickly
+            judge whether colleagues are likely awake or offline.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink text-sm">
+            Can I keep my background music playing while checking time zones?
+          </h3>
+          <p class="text-xs text-mute mt-2 leading-relaxed">
+            Yes. Click the Globe icon on the bottom dock to view the World Clock
+            anytime while your YouTube audio stream, Pomodoro timer, or
+            Stopwatch continue running uninterrupted.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <ToolCrossLinks activeTool="world-clock" />
+
+    <!-- Related Guide -->
+    <section class="mt-12 border-t border-hairline pt-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-ink">Related Focus Guides</h2>
+        <a
+          href="/guides/"
+          data-astro-prefetch
+          class="text-xs font-semibold text-link hover:underline"
+        >
+          View all guides &rarr;
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          href="/guides/working-across-time-zones-guide/"
+          data-astro-prefetch
+          class="bg-canvas/50 border border-hairline rounded-lg p-4 hover:border-hairline-strong/80 transition-colors"
+        >
+          <h3 class="font-semibold text-ink text-xs mb-1">
+            Working &amp; Studying Across Time Zones
+          </h3>
+          <p class="text-[11px] text-mute leading-relaxed">
+            Spot fair overlap hours, handle DST shifts and half-hour offsets
+            like IST, and protect deep work.
+          </p>
+        </a>
+        <a
+          href="/guides/minimalist-desk-setup-for-focus/"
+          data-astro-prefetch
+          class="bg-canvas/50 border border-hairline rounded-lg p-4 hover:border-hairline-strong/80 transition-colors"
+        >
+          <h3 class="font-semibold text-ink text-xs mb-1">
+            Minimalist Desk Setup Guide
+          </h3>
+          <p class="text-[11px] text-mute leading-relaxed">
+            Run calm displays on secondary monitors or tablets without adding
+            notification clutter.
+          </p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script slot="schema" type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Zen Aesthetic World Clock",
+      "url": "https://aestheticclock.com/world-clock/",
+      "description": "A minimalist multi-timezone world clock with 25+ cities, automatic DST, day/night icons, UTC offsets, 12h/24h toggle, Zen Mode, and YouTube background music.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires HTML5, CSS3, and JavaScript support.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <script slot="schema" type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the World Clock handle Daylight Saving Time (DST)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It uses the browser's built-in IANA timezone engine via Intl.DateTimeFormat, so seasonal clock shifts in regions like the US, UK, EU, and Australia update automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my selected cities stay saved after I close the tab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both your selected cities and 12h/24h preference are stored locally in your browser's localStorage with no account required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the sun and moon icons next to each city mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sun icon indicates local daytime hours (06:00–17:59), while a moon icon indicates evening or nighttime (18:00–05:59)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep my background music playing while checking time zones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Click the Globe icon on the bottom dock to view the World Clock anytime while your YouTube audio stream, Pomodoro timer, or Stopwatch continue running uninterrupted."
+          }
+        }
+      ]
+    }
+  </script>
+</AppShell>

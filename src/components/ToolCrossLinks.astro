@@ -1,0 +1,68 @@
+---
+import type { ToolKey } from "./AppShell.astro";
+
+interface Props {
+  activeTool: ToolKey;
+}
+
+const { activeTool } = Astro.props;
+
+const TOOLS: { key: ToolKey; href: string; name: string; desc: string }[] = [
+  {
+    key: "clock",
+    href: "/",
+    name: "Focus Clock",
+    desc: "Fullscreen aesthetic digital clock with seconds and Zen Mode screensaver.",
+  },
+  {
+    key: "pomodoro",
+    href: "/pomodoro/",
+    name: "Pomodoro Timer",
+    desc: "Customizable focus & break cycles with round tracking and chime alerts.",
+  },
+  {
+    key: "timer",
+    href: "/timer/",
+    name: "Countdown Timer",
+    desc: "One-click presets and custom HH:MM:SS timer with visual progress bar.",
+  },
+  {
+    key: "stopwatch",
+    href: "/stopwatch/",
+    name: "Stopwatch & Laps",
+    desc: "Centisecond precision, lap splits, and Flowtime shortcuts (Space, L, R).",
+  },
+  {
+    key: "world-clock",
+    href: "/world-clock/",
+    name: "World Clock",
+    desc: "Track global time zones with day/night indicators and offset differences.",
+  },
+];
+
+const otherTools = TOOLS.filter((t) => t.key !== activeTool);
+---
+
+<section class="mt-12 border-t border-hairline pt-8">
+  <h2 class="text-xl font-bold text-ink mb-4">
+    More Focus &amp; Time Tools
+  </h2>
+  <p class="text-xs text-mute mb-4">
+    Switch seamlessly between any tool without interrupting your background
+    music.
+  </p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    {
+      otherTools.map((tool) => (
+        <a
+          href={tool.href}
+          data-tool-link={tool.key}
+          class="bg-canvas/50 border border-hairline rounded-lg p-4 hover:border-hairline-strong/80 transition-colors"
+        >
+          <h3 class="font-semibold text-ink text-xs mb-1">{tool.name}</h3>
+          <p class="text-[11px] text-mute leading-relaxed">{tool.desc}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

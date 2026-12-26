@@ -16,7 +16,7 @@ export interface Guide {
   intro: string;
   keyTakeaways: string[];
   sections: GuideSection[];
-  ctaMode: "clock" | "pomodoro";
+  ctaMode: "clock" | "pomodoro" | "timer" | "stopwatch" | "world-clock";
   ctaLabel: string;
   ctaHref: string;
 }
@@ -382,6 +382,173 @@ export const GUIDES: Guide[] = [
     ctaMode: "clock",
     ctaLabel: "Open Clock & Theme Toggle",
     ctaHref: "/",
+  },
+  {
+    slug: "timeboxing-and-countdown-timers",
+    title: "Timeboxing With Countdown Timers: Mock Exams, Presentations & Focused Sprints",
+    description:
+      "Learn how fixed countdown timers defeat Parkinson's Law, keep mock exams and presentations on schedule, and complement repeating Pomodoro cycles.",
+    category: "Focus Methods",
+    readTime: "6 min read",
+    publishedDate: "2026-12-26",
+    updatedDate: "2026-12-26",
+    intro:
+      "Tasks expand to fill whatever time you leave open for them—an observation known as Parkinson's Law. When a meeting, practice exam, or slide deck gets an open-ended afternoon, small polishing tweaks quietly consume hours. A single, visible countdown timer draws a clean finish line that sharpens decision-making and protects your schedule.",
+    keyTakeaways: [
+      "Timeboxing fixes the duration first, forcing you to prioritize what matters most.",
+      "Fullscreen countdowns work far better than phone timers for mock exams and live presentations.",
+      "Use a one-off countdown for fixed deadlines; use Pomodoro when you want repeating break cycles.",
+      "Gentle audio ducking over ambient music prevents jarring interruptions during timed sprints.",
+    ],
+    sections: [
+      {
+        heading: "Why Fixed Countdowns Beat Open-Ended To-Do Lists",
+        paragraphs: [
+          "Standard task lists only tell you what needs doing—not how much space it deserves in your day. Timeboxing flips that habit by assigning a deliberate container in advance, such as 45 minutes to draft a proposal or 15 minutes to triage messages.",
+          "With a calm visual progress bar quietly shrinking beside your laptop, urgency stays constructive instead of anxious. You notice naturally when you are spending too long perfecting a minor detail.",
+        ],
+      },
+      {
+        heading: "High-Leverage Ways to Use a Countdown Timer on a Laptop",
+        paragraphs: [
+          "Unlike a quick kitchen alarm on your phone, a fullscreen browser countdown excels in desk-based scenarios where peripheral awareness matters:",
+        ],
+        bullets: [
+          "Mock exams & certifications: set exact 60m or 90m blocks in Zen Mode to rehearse real test pacing without glancing at notifications.",
+          "Presentations & lightning talks: place a 5m, 10m, or 15m timer on a secondary display or behind your webcam so you finish crisp and on time.",
+          "Standups & brainstorming sprints: give everyone a shared visual boundary that prevents 10-minute check-ins from spiraling into an hour.",
+          "Power breaks & eye resets: run a quick 10-minute break away from work and hear the soft chime call you back automatically.",
+        ],
+      },
+      {
+        heading: "Choosing Between a Countdown Timer and Pomodoro",
+        paragraphs: [
+          "Both tools count downward, but they solve slightly different problems. Reach for the Pomodoro Timer when you want structured, repeating focus-and-break cycles across a two- or three-hour study block. Choose the standalone Countdown Timer whenever the event itself has one clear start and finish—such as a 30-minute coding challenge, a 75-minute practice paper, or a 12-minute pitch rehearsal.",
+        ],
+        tip: "Set a custom HH:MM:SS buffer—like 2 minutes shorter than your real talk slot—so you always wrap up cleanly with time for questions.",
+      },
+      {
+        heading: "Building a Realistic Timeboxing Habit",
+        paragraphs: [
+          "Start small by timeboxing just one high-friction task each morning. If you run out of time before finishing, pause to inspect why: did the scope grow unexpectedly, or did you simply underestimate the effort? Either way, you walk away with sharper instincts for planning tomorrow.",
+        ],
+      },
+    ],
+    ctaMode: "timer",
+    ctaLabel: "Open the Countdown Timer",
+    ctaHref: "/timer/",
+  },
+  {
+    slug: "flowtime-technique-with-stopwatch",
+    title: "How to Use the Flowtime Technique With a Stopwatch & Lap Splits",
+    description:
+      "Replace rigid alarms with natural focus endurance. Learn how to count upward with a lap stopwatch, choose proportional breaks, and review your true attention patterns.",
+    category: "Productivity Science",
+    readTime: "6 min read",
+    publishedDate: "2026-12-26",
+    updatedDate: "2026-12-26",
+    intro:
+      "Strict 25-minute countdowns are great for getting unstuck—but frustrating when an alarm interrupts deep writing, design, or debugging just as everything finally clicks. The Flowtime Technique flips the clock around: instead of forcing yourself to stop at a preset buzzer, you track elapsed focus upward with a stopwatch and rest proportionally when momentum naturally fades.",
+    keyTakeaways: [
+      "Flowtime protects fragile flow states by removing arbitrary mid-thought alarms.",
+      "Proportional break rules prevent both under-resting and marathon burnout.",
+      "Lap splits turn multi-part study sessions into clear endurance metrics.",
+      "Keyboard shortcuts (Space, L, R) let you log transitions without leaving your work window.",
+    ],
+    sections: [
+      {
+        heading: "How the Flowtime Technique Works",
+        paragraphs: [
+          "Popularized as a flexible alternative to Pomodoro, Flowtime relies on four lightweight habits: pick a single task, start a stopwatch, keep working until you genuinely lose momentum (or notice fatigue creeping in), and take a break scaled to the length of your run.",
+          "Because there is no countdown ticking down toward zero, you never feel rushed by a clock—yet simply seeing elapsed time encourages you to stay intentional rather than drifting between tabs.",
+        ],
+      },
+      {
+        heading: "Simple Proportional Break Ratios",
+        paragraphs: [
+          "You do not need a spreadsheet to calculate rest. Use these easy guidelines whenever you pause the stopwatch:",
+        ],
+        bullets: [
+          "25 minutes or less of focus → take a 5-minute break.",
+          "26 to 50 minutes of focus → take an 8-to-10-minute break.",
+          "51 to 90 minutes of focus → take a 15-to-20-minute break.",
+          "Over 90 minutes → step fully away from screens for 20 to 30 minutes.",
+        ],
+      },
+      {
+        heading: "Using Lap Splits to Measure Study & Practice Sessions",
+        paragraphs: [
+          "Most people only use lap buttons for running tracks, yet splits are surprisingly insightful at a desk. Tap Lap (or press L) every time you finish a chapter, complete a mock-exam section, solve a coding problem, or rehearse one slide transition.",
+          "Highlighting your fastest split lets you spot patterns quickly—for instance, noticing which topics breeze by versus which chapters consistently take twice as long as expected.",
+        ],
+        tip: "Keep your hands on the keyboard in Stopwatch mode: Space starts or pauses, L records a lap split, and R resets cleanly for the next session.",
+      },
+      {
+        heading: "Finding Your Natural Focus Window Over One Week",
+        paragraphs: [
+          "Run Flowtime for five workdays and glance at when you naturally hit pause. You might discover your morning endurance peaks around 55 minutes while late afternoons work best in 25-minute bursts. Once you know those personal numbers, you can even plug them straight into custom Pomodoro or Countdown durations.",
+        ],
+      },
+    ],
+    ctaMode: "stopwatch",
+    ctaLabel: "Open Stopwatch & Laps",
+    ctaHref: "/stopwatch/",
+  },
+  {
+    slug: "working-across-time-zones-guide",
+    title: "Working & Studying Across Time Zones Without Burnout",
+    description:
+      "Practical strategies for scheduling global meetings, understanding UTC offsets and Daylight Saving shifts, and finding healthy overlap hours for remote teams.",
+    category: "Remote Work",
+    readTime: "6 min read",
+    publishedDate: "2026-12-26",
+    updatedDate: "2026-12-26",
+    intro:
+      "Whether you collaborate with engineers in San Francisco and Berlin, attend live lectures hosted in London from India, or coordinate group projects with friends in Tokyo and Sydney, time zone friction wears people down fast. A clear multi-timezone dashboard and a few shared norms eliminate accidental midnight pings and endless mental math.",
+    keyTakeaways: [
+      "Always share meeting times in UTC alongside local time zones during seasonal DST shifts.",
+      "Day/night visual icons prevent accidental off-hours messages to international teammates.",
+      "Protect core deep-work blocks by batching cross-timezone calls into narrow overlap windows.",
+      "Half-hour zones like India Standard Time (UTC+5:30) trip up rough mental hour math—keep a live reference pinned.",
+    ],
+    sections: [
+      {
+        heading: "The Hidden Trap of Daylight Saving Time (DST)",
+        paragraphs: [
+          "Even when you memorize that London is a fixed number of hours behind your city, spring and autumn Daylight Saving transitions silently shift that gap—often on different weekends across the US, UK, EU, and Australia.",
+          "Instead of relying on static mental rules, use a world clock backed by the browser's live IANA timezone database so seasonal shifts happen accurately the moment they occur.",
+        ],
+      },
+      {
+        heading: "Special Care With Half-Hour & Quarter-Hour Offsets",
+        paragraphs: [
+          "Regions such as India (UTC+5:30), Nepal (UTC+5:45), and parts of Australia (UTC+9:30) do not align cleanly on whole hours relative to UTC, North America, or Europe. Rounding mentally by 'about 5 or 6 hours' easily causes 30-minute mix-ups on calendar invites.",
+          "Keeping exact offset labels visible on a calm world clock grid makes scheduling crisp and prevents embarrassing late joins.",
+        ],
+      },
+      {
+        heading: "Finding Fair Overlap Hours for Distributed Teams",
+        paragraphs: [
+          "Healthy global collaboration relies on rotating inconvenience instead of making the same person take 10 PM calls every week:",
+        ],
+        bullets: [
+          "Keep only your active teammate or study-group cities visible on your World Clock dashboard so you spot daytime overlaps in a single glance.",
+          "Use sun and moon indicators before sending synchronous messages—if it is nighttime there, send a clear asynchronous note instead.",
+          "Default recurring meetings to one team's morning / another's late afternoon, and rotate quarterly when three or more continents participate.",
+          "Batch live calls into a predictable 90-minute overlap window so the rest of your day stays open for uninterrupted Pomodoro or Flowtime blocks.",
+        ],
+        tip: "Pin your core cities (e.g., Local, New York, London, Tokyo) once in our World Clock—it remembers your dashboard and 12h/24h preference locally with zero sign-up.",
+      },
+      {
+        heading: "Writing Unambiguous Async Messages",
+        paragraphs: [
+          "Whenever proposing a deadline or call across borders, pair the date, numeric time, and explicit timezone abbreviation (or UTC offset)—for example, 'Thursday, 15:00 UTC (20:30 IST / 10:00 EST)'. Including unambiguous formats saves every reader an extra conversion step and builds trust across international teams.",
+        ],
+      },
+    ],
+    ctaMode: "world-clock",
+    ctaLabel: "Open the World Clock",
+    ctaHref: "/world-clock/",
   },
 ];
 
